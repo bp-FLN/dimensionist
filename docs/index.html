@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162c36">
+  <meta name="description" content="Explore HiDPI resolutions from your Mac’s menu bar. Preview a size, keep it, and quit.">
+  <title>Dimensionist · HiDPI resolution switcher for Mac</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="#top"><img src="icon.png" width="36" height="36" alt="">Dimensionist</a>
+    <nav aria-label="Project"><a href="#how">How it works</a><a href="https://github.com/bp-FLN/dimensionist">GitHub</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">A little more <em>desktop.</em></h1>
+        <p>Find the HiDPI sizes between your Mac’s usual choices. Preview a resolution from the menu bar, keep the one you like, and quit.</p>
+        <a class="source-link" href="https://github.com/bp-FLN/dimensionist#build-from-source">Build from source</a>
+        <span class="requirements">Source-only alpha · Apple silicon · macOS 14+</span>
+      </div>
+      <figure class="instrument">
+        <div class="spec"><strong>Scaling preview</strong><span>16:9 panel</span></div>
+        <div class="screen" id="screen" aria-hidden="true">
+          <div class="desktop">
+            <div class="desktop-bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span></div>
+            <div class="sample-window notes">
+              <div class="window-bar"><i></i><i></i><i></i></div>
+              <div class="sheet"><small>Field notes</small><h2>At the desk</h2><p>More room for the things you keep open.</p><div class="lines"></div></div>
+            </div>
+            <div class="sample-window swatches">
+              <div class="window-bar"><i></i><i></i><i></i></div>
+              <div class="sheet"><small>Palette</small><div class="palette"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <fieldset>
+            <legend>Try a desktop size</legend>
+            <div class="sizes">
+              <label><input type="radio" name="size" value="1920" checked><span>1920 × 1080</span></label>
+              <label><input type="radio" name="size" value="2560"><span>2560 × 1440</span></label>
+              <label><input type="radio" name="size" value="3200"><span>3200 × 1800</span></label>
+            </div>
+          </fieldset>
+          <output id="readout" aria-live="polite">2× rendering · 3840 × 2160 pixels</output>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="details" id="how">
+      <div><h2>How it works</h2>
+        <p>HiDPI sizes describe how much fits on your desktop. At 3200 × 1800, macOS renders 6400 × 3600 pixels before fitting the image to the panel.</p>
+      </div>
+      <dl>
+        <div><dt>Where do the sizes come from?</dt><dd>Core Graphics lists the modes macOS supports on the selected display. For eligible external displays, Dimensionist can generate a scaling profile using the panel’s native dimensions. The available sizes depend on the display and connection.</dd></div>
+        <div><dt>What happens when I pick a size?</dt><dd>You get 15 seconds to preview it. Click Keep to ask macOS to save it for future logins. Let the timer expire to return to the previous size.</dd></div>
+        <div><dt>Does the app have to stay open?</dt><dd>Quit after choosing a size. The menu bar icon leaves with the app. It installs no login item. macOS restores modes it can persist for the connected displays.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer><span>Dimensionist</span><a href="https://github.com/bp-FLN/dimensionist#build-from-source">Build instructions</a><a href="https://github.com/bp-FLN/dimensionist/issues">Report an issue</a></footer>
+</body>
+</html>
